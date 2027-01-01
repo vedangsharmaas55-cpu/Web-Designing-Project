@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View your ShopWise orders, track deliveries and request returns.">
+  <title>Orders &amp; Returns - ShopWise</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <div class="top-bar">
+      <div class="container top-bar__inner">
+        <a class="brand" href="index.html" aria-label="ShopWise home">
+          <span class="brand__word">shopwise</span>
+          <svg class="brand__smile" viewBox="0 0 100 24" aria-hidden="true">
+            <rect x="4" y="8" width="62" height="4" rx="2" fill="#3ea6ff"/>
+            <rect x="72" y="8" width="24" height="4" rx="2" fill="#5c6b7e"/>
+          </svg>
+        </a>
+
+        <button class="location-btn" type="button" id="locationBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+          <span>Deliver to <strong>Your Location</strong></span>
+        </button>
+
+        <form class="search" id="searchForm" role="search" action="index.html" method="get">
+          <label class="sr-only" for="searchInput">Search products</label>
+          <input id="searchInput" class="search__input" type="search" name="q" placeholder="Search products, brands and more">
+          <button class="search__btn" type="submit" aria-label="Search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.8l-.3-.3a6.5 6.5 0 1 0-.7.7l.3.3v.8l4.5 4.5 1.4-1.4-4.4-4.6zM10 14.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>
+          </button>
+        </form>
+
+        <div class="top-bar__actions">
+          <a class="action" href="index.html" id="accountLink">
+            <span class="action__top">Welcome</span>
+            <span class="action__bottom">Sign in</span>
+          </a>
+          <a class="action action--hide-md is-active" href="orders.html" aria-current="page">
+            <span class="action__top">Orders</span>
+            <span class="action__bottom">&amp; Returns</span>
+          </a>
+          <button class="action cart-trigger" type="button" id="cartToggle" aria-label="Open shopping cart" aria-controls="cartDrawer" aria-expanded="false">
+            <span class="cart-icon-wrap">
+              <svg class="cart-icon" viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M2 4h4l3.2 14.5a2 2 0 0 0 2 1.6h12.4a2 2 0 0 0 1.9-1.5L28 9H8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="13" cy="27" r="2.3" fill="currentColor"/>
+                <circle cx="24" cy="27" r="2.3" fill="currentColor"/>
+              </svg>
+              <span class="cart-count" id="cartCount">0</span>
+            </span>
+            <span class="action__bottom">Cart</span>
+          </button>
+        </div>
+
+        <button class="menu-toggle" type="button" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="subNav">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="sub-nav" id="subNav" aria-label="Main navigation">
+      <div class="container sub-nav__inner">
+        <button class="all-categories" type="button" id="allCategoriesBtn" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <span>All</span>
+        </button>
+        <a href="index.html#deals" class="sub-nav__link">Deals</a>
+        <a href="index.html#categories" class="sub-nav__link">Categories</a>
+        <a href="orders.html" class="sub-nav__link sub-nav__mobile-only">Returns &amp; Orders</a>
+        <a href="index.html#products" class="sub-nav__link">Electronics</a>
+        <a href="index.html#products" class="sub-nav__link">Home &amp; Kitchen</a>
+        <a href="index.html#products" class="sub-nav__link">Fashion</a>
+        <a href="index.html#products" class="sub-nav__link">Books</a>
+        <a href="index.html#products" class="sub-nav__link">Sports</a>
+        <a href="index.html#products" class="sub-nav__link">Beauty</a>
+        <a href="orders.html" class="sub-nav__link sub-nav__link--end is-active">Customer Service</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="orders-hero">
+      <div class="container">
+        <h1>Your Orders &amp; Returns</h1>
+        <p>Track deliveries, review past purchases and start a return in a few clicks.</p>
+      </div>
+    </div>
+
+    <div class="container section">
+      <div class="orders-tabs" role="tablist" aria-label="Orders and returns">
+        <button type="button" class="orders-tab is-active" role="tab" id="tabOrders" aria-selected="true" data-tab="orders">Your Orders</button>
+        <button type="button" class="orders-tab" role="tab" id="tabReturns" aria-selected="false" data-tab="returns">Returns &amp; Requests</button>
+      </div>
+
+      <div id="ordersPanel" role="tabpanel" aria-labelledby="tabOrders">
+        <div id="ordersList"></div>
+      </div>
+      <div id="returnsPanel" role="tabpanel" aria-labelledby="tabReturns" hidden>
+        <div id="returnsList"></div>
+      </div>
+
+      <p style="margin-top:24px"><a href="index.html#products" class="btn btn--primary btn--small">Continue shopping</a></p>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a class="brand brand--footer" href="index.html" aria-label="ShopWise home">
+          <span class="brand__word">shopwise</span>
+          <svg class="brand__smile" viewBox="0 0 100 24" aria-hidden="true"><rect x="4" y="8" width="62" height="4" rx="2" fill="#3ea6ff"/><rect x="72" y="8" width="24" height="4" rx="2" fill="#5c6b7e"/></svg>
+        </a>
+        <p>Thoughtfully chosen products, fair prices, and quick delivery to your door.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Shop</h3>
+        <a href="index.html#categories">Categories</a>
+        <a href="index.html#deals">Deals</a>
+        <a href="index.html#products">New Arrivals</a>
+        <a href="index.html#products">Electronics</a>
+      </div>
+      <div class="footer-col">
+        <h3>Customer Service</h3>
+        <a href="orders.html">Help Center</a>
+        <a href="orders.html#orders">Order Tracking</a>
+        <a href="orders.html#returns">Returns &amp; Refunds</a>
+        <a href="#footer">Shipping Info</a>
+      </div>
+      <div class="footer-col">
+        <h3>About</h3>
+        <a href="#footer">Our Story</a>
+        <a href="#footer">Careers</a>
+        <a href="#footer">Privacy Policy</a>
+        <a href="#footer">Terms of Use</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">&copy; <span id="year"></span> ShopWise. All rights reserved. &middot; Demo storefront built with HTML, CSS &amp; JavaScript.</div>
+    </div>
+  </footer>
+
+  <!-- ================= CART DRAWER ================= -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="cart-drawer__head">
+      <h2>Your Cart <span id="drawerCount">(0 items)</span></h2>
+      <button class="icon-btn" type="button" id="cartClose" aria-label="Close cart">&times;</button>
+    </div>
+    <div class="shipping-progress" id="shippingProgress"></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter">
+      <div class="subtotal"><span>Subtotal</span><strong id="cartSubtotal">$0.00</strong></div>
+      <p class="tax-note">Shipping &amp; taxes calculated at checkout</p>
+      <button class="btn btn--cart" type="button" id="checkoutBtn">Proceed to checkout</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/orders.js"></script>
+</body>
+</html>
